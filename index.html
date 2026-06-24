@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opla — Tableau de bord</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Opla <span>· tableau de bord</span></h1>
+    <div class="actions">
+      <div class="status"><span class="dot" id="dot"></span><span id="state">Déconnecté</span></div>
+      <button id="btn">Connecter</button>
+    </div>
+  </header>
+
+  <section class="group weather">
+    <p class="group-label">Météo</p>
+    <div class="grid">
+      <metric-card metric="temp"  unit="°C"  decimals="1" label="Température"></metric-card>
+      <metric-card metric="hum"   unit="%"   decimals="0" label="Humidité"></metric-card>
+      <metric-card metric="press" unit="hPa" decimals="0" label="Pression"></metric-card>
+    </div>
+  </section>
+
+  <section class="group air">
+    <p class="group-label">Qualité de l'air</p>
+    <div class="grid">
+      <metric-card metric="gas" unit="kΩ"  decimals="1" label="Résistance gaz"></metric-card>
+      <metric-card metric="voc" unit="ppm" decimals="0" label="COV"></metric-card>
+      <metric-card metric="co2" unit="ppm" decimals="0" label="CO₂"></metric-card>
+    </div>
+  </section>
+
+  <p class="note">
+    Fonctionne dans <code>Chrome</code> ou <code>Edge</code> (ordinateur ou Android). Le Bluetooth web
+    n'est pas disponible sur iPhone/Safari. La carte doit annoncer le service météo.
+  </p>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
